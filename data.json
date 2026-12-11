@@ -1,0 +1,58 @@
+{
+  "name": "Ermias",
+  "title": "I build apps that fit how Ethiopia works.",
+  "intro": "I’m Ermias (ኤርሚያስ), an independent developer. My work covers Amharic text, the Ethiopian calendar, birr and TeleBirr.",
+  "contact": "Tell me what you want built.",
+  "email": "",
+  "links": {
+    "GitHub": "https://github.com/ermi1as",
+    "Telegram": "",
+    "LinkedIn": ""
+  },
+  "skills": [
+    "JavaScript",
+    "HTML and CSS",
+    "Progressive web apps",
+    "Supabase",
+    "Google Apps Script",
+    "Python",
+    "OCR",
+    "EmailJS",
+    "TeleBirr payment flow"
+  ],
+  "journey": [],
+  "certificates": [],
+  "portfolio": [
+    {
+      "title": "Galmee Ledger",
+      "text": "Income and expense bookkeeping in birr with the Ethiopian calendar, PIN lock and receipt scanning.",
+      "tag": "Web app (PWA)",
+      "url": "https://ermi1as.github.io/Galme/"
+    },
+    {
+      "title": "FAYDA Digital ID",
+      "text": "Reads details from ID card photos and renders a digital card, with TeleBirr payment. Independent tool, not an official Fayda service.",
+      "tag": "Google Apps Script, OCR"
+    },
+    {
+      "title": "Ergaa Delivery",
+      "text": "Separate customer, rider and admin apps with order tracking and a delivery handover PIN.",
+      "tag": "PWA, Supabase, EmailJS"
+    },
+    {
+      "title": "SmartScan Pro",
+      "text": "Document scanner with edge detection, text recognition and PDF tools.",
+      "tag": "PWA, OCR"
+    },
+    {
+      "title": "Cloud Vault",
+      "text": "Sign-in protected cloud file storage with built-in document scanning.",
+      "tag": "PWA, Supabase"
+    },
+    {
+      "title": "Phone Repair Tracker",
+      "text": "Tracks screen replacements, suppliers and profit for repair work.",
+      "tag": "PWA, Supabase"
+    }
+  ]
+}
