@@ -5,37 +5,72 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Edit my portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}
-body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;background:#0f2320;color:#eef3ea}
-h1,h2{color:#ecb939}
-label{display:block;margin-top:.8rem;font-weight:600}
-input,textarea{box-sizing:border-box;width:100%;padding:.7rem;font:inherit;background:#0f2320;color:inherit;border:1px solid #2b4a44;border-radius:.6rem}
-#login,fieldset,#editor>label{background:#16302c;border-radius:1rem;padding:1rem;border:1px solid #2b4a44;margin:1rem 0 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1rem}
-fieldset{min-width:0;margin:0}
-.pic{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.7rem;background:linear-gradient(135deg,#ecb939,#1f6b59)}
-button{margin-top:1rem;padding:.7rem 1.3rem;font:700 1rem system-ui;cursor:pointer;border:0;border-radius:2rem;background:#ecb939;color:#1b1503}
-#save{width:100%}
-#status{position:sticky;bottom:0;background:#0f2320;padding:.6rem 0}
+:root{--bg:#0f2320;--card:#16302c;--line:#2b4a44;--text:#eef3ea;--dim:#a9bdb5;--gold:#ecb939;--on:#1b1503;color-scheme:dark}
+:root[data-theme=light]{--bg:#f2f5f1;--card:#fff;--line:#d3ddd6;--text:#12251f;--dim:#51665e;--gold:#8a6200;--on:#fff;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font:1rem/1.65 "Bricolage Grotesque","Noto Sans Ethiopic",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:68rem;margin:auto;padding:0 1.25rem}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.8rem}
+.logo{font-size:1.4rem;font-weight:700}
+nav{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;color:var(--dim)}
+nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--gold);color:var(--on)!important;border:0;border-radius:2rem;padding:.65rem 1.4rem;font:700 1rem inherit;font-family:inherit;cursor:pointer}
+.ghost{background:none;border:1px solid var(--line);color:var(--text)!important}
+section{padding:4.5rem 0}
+h1{font-size:clamp(2.4rem,7vw,4.5rem);line-height:1.08;max-width:15ch}
+h2{font-size:2rem;margin-bottom:1.5rem}
+.lead{color:var(--dim);max-width:55ch;margin:1.25rem 0 1.75rem;font-size:1.15rem}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:2rem;align-items:center}
+.date{border-left:4px solid var(--gold);padding-left:1.25rem}
+.date b{display:block;font-size:4.5rem;line-height:1;color:var(--gold)}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.25rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.card p{color:var(--dim)}
+.card small{margin-top:auto;color:var(--gold)}
+.card a{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0}
+.chips li{border:1px solid var(--line);border-radius:2rem;padding:.4rem 1rem}
+.contact{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem}
+form{display:grid;gap:.9rem}
+input,textarea{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:.7rem;padding:.8rem;font:inherit}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--dim);text-align:center}
+@media(max-width:46rem){.hero,.contact{grid-template-columns:1fr}}
+.card img,.art{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.7rem}
+.art{display:grid;place-items:center;font-size:3.5rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#c8921a,#1f6b59 70%)}
+.card:nth-child(even) .art{background:linear-gradient(225deg,#c0503a,#24506e 70%)}
+
+[contenteditable]{outline:1px dashed var(--gold);outline-offset:3px;min-width:3ch;border-radius:3px}
+[contenteditable]:empty::before{content:attr(data-ph);opacity:.5}
+.bar{background:var(--card);border-bottom:2px solid var(--gold);padding:.8rem;display:flex;gap:.6rem;flex-wrap:wrap;position:sticky;top:0;z-index:3}
+.bar input{flex:1;min-width:10rem;width:auto}
+.pic{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.7rem;background:linear-gradient(135deg,#c8921a,#1f6b59 70%)}
+.card input[type=file]{font-size:.85rem}
+.chips li{display:flex;gap:.5rem}
+.x{background:none;border:0;color:inherit;cursor:pointer;font-size:1rem}
 </style>
 </head>
 <body>
-<h1>Edit my portfolio</h1>
-<form id="login">
-<label>Repository<input id="repo" value="Ermi1as/Public" required></label>
-<label>GitHub token<input id="token" type="password" required></label>
-<button>Load my details</button>
+<form class="bar" id="login">
+<input id="repo" value="Ermi1as/Public" aria-label="Repository" required>
+<input id="token" type="password" placeholder="GitHub token" aria-label="GitHub token" required>
+<button class="btn ghost">Load</button>
+<button class="btn" id="save" type="button" hidden>Save to website</button>
+<span id="status" role="status"></span>
 </form>
-<div id="editor"></div>
-<button id="save" hidden>Save to website</button>
-<p id="status" role="status"></p>
+<main class="wrap" id="editor"></main>
 <script>
 const $ = s => document.querySelector(s);
 let data, sha;
 const say = t => $("#status").textContent = t;
-const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
-
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 async function api(options, path = "data.json") {
   const r = await fetch(`https://api.github.com/repos/${$("#repo").value.trim()}/contents/${path}`, {
     ...options, cache: "no-store",
@@ -43,15 +78,6 @@ async function api(options, path = "data.json") {
   });
   if (!r.ok) throw new Error({401:"The token is wrong or expired.",403:"The token needs Contents: Read and write.",404:"data.json was not found, or the token can't see this repository.",409:"The file changed elsewhere. Reload this page and edit again."}[r.status] || "GitHub error " + r.status);
   return r.json();
-}
-
-function field(obj, key, label, big) {
-  const l = el("label", label), i = el(big ? "textarea" : "input");
-  if (big) i.rows = 3;
-  i.value = obj[key] || "";
-  i.oninput = () => obj[key] = i.value;
-  l.append(i);
-  return l;
 }
 
 function picture(item) {
@@ -88,38 +114,104 @@ function picture(item) {
   return wrap;
 }
 
-function draw() {
-  const box = $("#editor");
-  box.replaceChildren(
-    field(data, "name", "Name"), field(data, "title", "Headline"),
-    field(data, "intro", "Introduction", true), field(data, "contact", "Contact message"),
-    field(data, "email", "Email"),
-    ...Object.keys(data.links).map(k => field(data.links, k, k + " link")));
-  const skills = { all: data.skills.join("\n") };
-  const s = field(skills, "all", "Skills (one per line)", true);
-  s.addEventListener("input", () => data.skills = skills.all.split("\n").map(x => x.trim()).filter(Boolean));
-  box.append(s);
-  for (const [key, heading] of [["journey","Experience and education"],["certificates","Certificates"],["portfolio","Projects"]]) {
-    box.append(el("h2", heading));
-    const cards = el("div");
-    cards.className = "cards";
-    box.append(cards);
-    data[key].forEach((item, n) => {
-      const f = el("fieldset"), del = el("button", "Remove");
-      del.type = "button";
-      del.onclick = () => { data[key].splice(n, 1); draw(); };
-      if (key !== "journey") f.append(picture(item));
-      f.append(field(item,"title","Title"), field(item,"text","Description",true), field(item,"tag","Small label (dates, tools)"), field(item,"url","Link (optional)"), del);
-      cards.append(f);
-    });
-    const add = el("button", "Add to " + heading.toLowerCase());
-    add.onclick = () => { data[key].push({title:"",text:"",tag:"",url:""}); draw(); };
-    box.append(add);
+function apk(item) {
+  const wrap = el("div"), l = el("label", "Android app (APK, up to 50 MB)"), input = el("input");
+  input.type = "file";
+  input.accept = ".apk";
+  input.onchange = () => {
+    const file = input.files[0];
+    if (!file) return;
+    if (!/\.apk$/i.test(file.name)) return say("Please choose an .apk file.");
+    if (file.size > 50 * 1024 * 1024) return say("That file is over 50 MB.");
+    say("Uploading app… keep this page open.");
+    $("#save").disabled = true;
+    const reader = new FileReader();
+    reader.onerror = () => { say("Could not read the file."); $("#save").disabled = false; };
+    reader.onload = async () => {
+      try {
+        const path = `apps/${Date.now()}-${file.name.replace(/[^\w.-]+/g, "_")}`;
+        await api({ method: "PUT", body: JSON.stringify({ message: "Add app", content: reader.result.split(",")[1] }) }, path);
+        item.apk = path;
+        draw();
+        say("App uploaded. Tap Save to website.");
+      } catch (err) { say(err.message); }
+      $("#save").disabled = false;
+    };
+    reader.readAsDataURL(file);
+  };
+  l.append(input);
+  wrap.append(l);
+  if (item.apk) {
+    const off = el("button", "Remove download button");
+    off.type = "button";
+    off.onclick = () => { delete item.apk; draw(); };
+    wrap.append(el("p", "Current: " + item.apk.split("/").pop()), off);
   }
+  return wrap;
 }
 
+
+function edit(tag, obj, key, hint, cls) {
+  const e = el(tag, String(obj[key] ?? ""), cls);
+  e.setAttribute("contenteditable", "plaintext-only");
+  e.dataset.ph = hint;
+  e.setAttribute("aria-label", hint);
+  e.oninput = () => obj[key] = e.textContent.trim();
+  return e;
+}
+function button(text, fn, cls = "btn") {
+  const b = el("button", text, cls);
+  b.type = "button";
+  b.onclick = fn;
+  return b;
+}
+function section(title, ...nodes) {
+  const s = el("section");
+  s.append(el("h2", title), ...nodes);
+  return s;
+}
+function draw() {
+  const hero = el("section");
+  hero.append(edit("p", data, "name", "Your name or brand", "logo"), edit("h1", data, "title", "Headline"), edit("p", data, "intro", "Introduction", "lead"));
+  const chips = el("ul", "", "chips");
+  data.skills.forEach((_, i) => {
+    const li = el("li");
+    li.append(edit("span", data.skills, i, "Skill"), button("×", () => { data.skills.splice(i, 1); draw(); }, "x"));
+    chips.append(li);
+  });
+  const parts = [hero, section("Tools I work with", chips, button("+ Add skill", () => { data.skills.push(""); draw(); }, "btn ghost"))];
+  for (const [key, title] of [["journey","Experience and education"],["certificates","Certificates"],["portfolio","Recent work"]]) {
+    const grid = el("div", "", "grid");
+    data[key].forEach((item, n) => {
+      const card = el("article", "", "card");
+      if (key !== "journey") card.append(picture(item));
+      card.append(edit("h3", item, "title", "Title"), edit("p", item, "text", "Description"), edit("small", item, "tag", "Label (dates, tools)"));
+      const url = el("input");
+      url.value = item.url || "";
+      url.placeholder = "Link (optional)";
+      url.setAttribute("aria-label", "Link");
+      url.oninput = () => item.url = url.value.trim();
+      card.append(url);
+      if (key === "portfolio") card.append(apk(item));
+      card.append(button("Remove", () => { if (confirm("Remove this card?")) { data[key].splice(n, 1); draw(); } }, "btn ghost"));
+      grid.append(card);
+    });
+    parts.push(section(title, grid, el("br"), button("+ Add card", () => { data[key].push({title:"",text:"",tag:"",url:""}); draw(); })));
+  }
+  const fields = el("div", "", "grid");
+  for (const [obj, key, label] of [[data,"email","Email"], ...Object.keys(data.links).map(k => [data.links, k, k + " link"])]) {
+    const l = el("label", label), i = el("input");
+    i.value = obj[key] || "";
+    i.oninput = () => obj[key] = i.value.trim();
+    l.append(i);
+    fields.append(l);
+  }
+  parts.push(section("Let’s connect", edit("p", data, "contact", "Contact message", "lead"), fields));
+  $("#editor").replaceChildren(...parts);
+}
 $("#login").onsubmit = async e => {
   e.preventDefault();
+  if (data && !confirm("Reload and lose unsaved changes?")) return;
   say("Loading…");
   try {
     const f = await api();
@@ -127,15 +219,14 @@ $("#login").onsubmit = async e => {
     data = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g, "")), c => c.charCodeAt(0))));
     draw();
     $("#save").hidden = false;
-    say("Loaded. Make your changes, then save.");
+    say("Tap any dashed text to edit, then save.");
   } catch (err) { say(err.message); }
 };
-
 $("#save").onclick = async () => {
   say("Saving…");
   $("#save").disabled = true;
   try {
-    const bytes = new TextEncoder().encode(JSON.stringify(data, null, 2));
+    const bytes = new TextEncoder().encode(JSON.stringify({ ...data, skills: data.skills.filter(Boolean) }, null, 2));
     const content = btoa(Array.from(bytes, b => String.fromCharCode(b)).join(""));
     const r = await api({ method: "PUT", body: JSON.stringify({ message: "Update portfolio details", content, sha }) });
     sha = r.content.sha;
@@ -143,6 +234,8 @@ $("#save").onclick = async () => {
   } catch (err) { say(err.message); }
   $("#save").disabled = false;
 };
+let theme; try { theme = localStorage.getItem("theme"); } catch {}
+document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
 </script>
 </body>
 </html>
