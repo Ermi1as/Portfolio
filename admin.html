@@ -6,19 +6,24 @@
 <meta name="robots" content="noindex">
 <title>Edit my portfolio</title>
 <style>
-:root{color-scheme:light dark}
-body{font:1rem/1.5 system-ui,sans-serif;max-width:40rem;margin:auto;padding:1rem}
+:root{color-scheme:dark}
+body{font:1rem/1.5 system-ui,sans-serif;max-width:60rem;margin:auto;padding:1rem;background:#0f2320;color:#eef3ea}
+h1,h2{color:#ecb939}
 label{display:block;margin-top:.8rem;font-weight:600}
-input,textarea{box-sizing:border-box;width:100%;padding:.6rem;font:inherit}
-fieldset{margin-top:1rem;border-radius:.5rem}
-button{margin-top:1rem;padding:.6rem 1.2rem;font:inherit;cursor:pointer}
-#status{position:sticky;bottom:0;background:Canvas;padding:.6rem 0}
+input,textarea{box-sizing:border-box;width:100%;padding:.7rem;font:inherit;background:#0f2320;color:inherit;border:1px solid #2b4a44;border-radius:.6rem}
+#login,fieldset,#editor>label{background:#16302c;border-radius:1rem;padding:1rem;border:1px solid #2b4a44;margin:1rem 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1rem}
+fieldset{min-width:0;margin:0}
+.pic{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.7rem;background:linear-gradient(135deg,#ecb939,#1f6b59)}
+button{margin-top:1rem;padding:.7rem 1.3rem;font:700 1rem system-ui;cursor:pointer;border:0;border-radius:2rem;background:#ecb939;color:#1b1503}
+#save{width:100%}
+#status{position:sticky;bottom:0;background:#0f2320;padding:.6rem 0}
 </style>
 </head>
 <body>
 <h1>Edit my portfolio</h1>
 <form id="login">
-<label>Repository<input id="repo" value="ermi1as/ermi1as.github.io" required></label>
+<label>Repository<input id="repo" value="Ermi1as/Public" required></label>
 <label>GitHub token<input id="token" type="password" required></label>
 <button>Load my details</button>
 </form>
@@ -31,8 +36,8 @@ let data, sha;
 const say = t => $("#status").textContent = t;
 const el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
 
-async function api(options) {
-  const r = await fetch(`https://api.github.com/repos/${$("#repo").value.trim()}/contents/data.json`, {
+async function api(options, path = "data.json") {
+  const r = await fetch(`https://api.github.com/repos/${$("#repo").value.trim()}/contents/${path}`, {
     ...options, cache: "no-store",
     headers: { Authorization: "Bearer " + $("#token").value.trim(), Accept: "application/vnd.github+json" }
   });
@@ -49,6 +54,40 @@ function field(obj, key, label, big) {
   return l;
 }
 
+function picture(item) {
+  const wrap = el("div"), img = el(item.image ? "img" : "div"), l = el("label", "Picture"), input = el("input");
+  img.className = "pic";
+  if (item.image) { img.src = item.preview || item.image; img.alt = ""; }
+  input.type = "file";
+  input.accept = "image/*";
+  input.onchange = async () => {
+    const file = input.files[0];
+    if (!file) return;
+    say("Uploading picture…");
+    $("#save").disabled = true;
+    try {
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, 1000 / bmp.width), c = el("canvas");
+      c.width = bmp.width * k;
+      c.height = bmp.height * k;
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff";
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(bmp, 0, 0, c.width, c.height);
+      const url = c.toDataURL("image/jpeg", .82), path = `images/${Date.now()}.jpg`;
+      await api({ method: "PUT", body: JSON.stringify({ message: "Add picture", content: url.split(",")[1] }) }, path);
+      item.image = path;
+      Object.defineProperty(item, "preview", { value: url, configurable: true, writable: true });
+      draw();
+      say("Picture uploaded. Tap Save to website.");
+    } catch (err) { say(err.message); }
+    $("#save").disabled = false;
+  };
+  l.append(input);
+  wrap.append(img, l);
+  return wrap;
+}
+
 function draw() {
   const box = $("#editor");
   box.replaceChildren(
@@ -62,12 +101,16 @@ function draw() {
   box.append(s);
   for (const [key, heading] of [["journey","Experience and education"],["certificates","Certificates"],["portfolio","Projects"]]) {
     box.append(el("h2", heading));
+    const cards = el("div");
+    cards.className = "cards";
+    box.append(cards);
     data[key].forEach((item, n) => {
       const f = el("fieldset"), del = el("button", "Remove");
       del.type = "button";
       del.onclick = () => { data[key].splice(n, 1); draw(); };
+      if (key !== "journey") f.append(picture(item));
       f.append(field(item,"title","Title"), field(item,"text","Description",true), field(item,"tag","Small label (dates, tools)"), field(item,"url","Link (optional)"), del);
-      box.append(f);
+      cards.append(f);
     });
     const add = el("button", "Add to " + heading.toLowerCase());
     add.onclick = () => { data[key].push({title:"",text:"",tag:"",url:""}); draw(); };

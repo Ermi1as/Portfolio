@@ -43,6 +43,9 @@ form{display:grid;gap:.9rem}
 input,textarea{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:.7rem;padding:.8rem;font:inherit}
 footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--dim);text-align:center}
 @media(max-width:46rem){.hero,.contact{grid-template-columns:1fr}}
+.card img,.art{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.7rem}
+.art{display:grid;place-items:center;font-size:3.5rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#c8921a,#1f6b59 70%)}
+.card:nth-child(even) .art{background:linear-gradient(225deg,#c0503a,#24506e 70%)}
 </style>
 </head>
 <body>
@@ -104,7 +107,7 @@ for (const id of ["journey","certificates","portfolio"]) {
     document.querySelector(`[data-for="${id}"]`)?.remove();
     continue;
   }
-  $(`#${id} .grid`).innerHTML = items.map(p => `<article class="card"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.tag)}</small>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Open ${esc(p.title)}</a>` : ""}</article>`).join("");
+  $(`#${id} .grid`).innerHTML = items.map(p => `<article class="card">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : id === "journey" ? "" : `<div class="art" aria-hidden="true">${esc((p.title || "?")[0])}</div>`}<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.tag)}</small>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Open ${esc(p.title)}</a>` : ""}</article>`).join("");
 }
 $("#links").innerHTML = Object.entries(ME.links).filter(([,u]) => u)
   .map(([n,u]) => `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("");
