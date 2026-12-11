@@ -32,7 +32,7 @@
   "certificates": [],
   "portfolio": [
     {
-      "title": "Galmee Ledger",
+      "title": "Book Keeping",
       "text": "Income and expense bookkeeping in birr with the Ethiopian calendar, PIN lock and receipt scanning.",
       "tag": "Web app (PWA)",
       "url": "https://ermi1as.github.io/Galme/"
@@ -48,11 +48,6 @@
       "tag": "PWA, Supabase, EmailJS"
     },
     {
-      "title": "SmartScan Pro",
-      "text": "Document scanner with edge detection, text recognition and PDF tools.",
-      "tag": "PWA, OCR"
-    },
-    {
       "title": "Cloud Vault",
       "text": "Sign-in protected cloud file storage with built-in document scanning.",
       "tag": "PWA, Supabase"
@@ -61,22 +56,15 @@
       "title": "Phone Repair Tracker",
       "text": "Tracks screen replacements, suppliers and profit for repair work.",
       "tag": "PWA, Supabase"
-    }
-  ],
-  "education": [
-    {
-      "title": "Entrance",
-      "text": "475",
-      "tag": "2019",
-      "url": "https://drive.google.com/file/d/1XvNxkXhdT5AdcnboGcw78HNwhRpAKKza/view?usp=drivesdk"
     },
     {
-      "title": "Matric",
-      "text": "3.7/4",
-      "tag": "2017",
-      "url": "https://drive.google.com/file/d/1rrwbOjAQghzfJpoYPCveldEK4R_fIXKd/view?usp=drivesdk"
+      "title": "",
+      "text": "",
+      "tag": "",
+      "url": ""
     }
   ],
+  "education": [],
   "image": "images/1797009476613.jpg",
   "photoX": 0,
   "photoZoom": 1,
