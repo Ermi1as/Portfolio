@@ -55,6 +55,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--dim);text-ali
 .card input[type=file]{font-size:.85rem}
 .chips li{display:flex;gap:.5rem}
 .x{background:none;border:0;color:inherit;cursor:pointer;font-size:1rem}
+.me .pic{width:10rem;aspect-ratio:1;border-radius:50%;border:4px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -174,6 +175,9 @@ function draw() {
   data.education ||= [];
   const hero = el("section");
   hero.append(edit("p", data, "name", "Your name or brand", "logo"), edit("h1", data, "title", "Headline"), edit("p", data, "intro", "Introduction", "lead"));
+  const photo = picture(data);
+  photo.className = "me";
+  hero.prepend(photo);
   const chips = el("ul", "", "chips");
   data.skills.forEach((_, i) => {
     const li = el("li");

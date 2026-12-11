@@ -46,6 +46,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--dim);text-ali
 .card img,.art{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.7rem}
 .art{display:grid;place-items:center;font-size:3.5rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#c8921a,#1f6b59 70%)}
 .card:nth-child(even) .art{background:linear-gradient(225deg,#c0503a,#24506e 70%)}
+.me{width:10rem;height:10rem;border-radius:50%;object-fit:cover;border:4px solid var(--gold);display:block;margin-bottom:1.25rem}
 </style>
 </head>
 <body>
@@ -104,6 +105,10 @@ const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 fetch("data.json", {cache:"no-store"}).then(r => r.json()).then(d => {
 ME = d;
 $("#title").textContent = d.title;
+if (d.image) {
+  const me = Object.assign(new Image(), {src: d.image, alt: d.name, className: "me"});
+  $("#about > div").prepend(me);
+}
 $("#intro").textContent = d.intro;
 $("#contactText").textContent = d.contact;
 $(".logo").textContent = d.name + ".";
