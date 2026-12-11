@@ -72,6 +72,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--dim);text-ali
 </section>
 
 <section id="skills"><h2>Tools I work with</h2><ul class="chips" id="skillList"></ul></section>
+<section id="education"><h2>Academic performance</h2><div class="grid"></div></section>
 <section id="journey"><h2>Experience and education</h2><div class="grid"></div></section>
 <section id="certificates"><h2>Certificates</h2><div class="grid"></div></section>
 <section id="portfolio"><h2>Recent work</h2><div class="grid"></div></section>
@@ -92,6 +93,13 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--dim);text-ali
 <script>
 let ME = {};
 const $ = s => document.querySelector(s);
+const BASE = {GitHub:"https://github.com/",Telegram:"https://t.me/",LinkedIn:"https://www.linkedin.com/in/",Facebook:"https://facebook.com/",Instagram:"https://instagram.com/",TikTok:"https://tiktok.com/@",YouTube:"https://youtube.com/@",X:"https://x.com/",WhatsApp:"https://wa.me/"};
+const full = (name, v) => {
+  v = String(v).trim();
+  if (/^https?:\/\//i.test(v)) return v;
+  if (/^(www\.)?[\w-]+(\.[\w-]+)*\.(com|me|org|net|et)(\/|$)/i.test(v)) return "https://" + v;
+  return (BASE[name] || "https://") + (name === "WhatsApp" ? v.replace(/\D/g, "") : v.replace(/^@/, ""));
+};
 const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 fetch("data.json", {cache:"no-store"}).then(r => r.json()).then(d => {
 ME = d;
@@ -100,17 +108,17 @@ $("#intro").textContent = d.intro;
 $("#contactText").textContent = d.contact;
 $(".logo").textContent = d.name + ".";
 $("#skillList").innerHTML = ME.skills.map(s => `<li>${esc(s)}</li>`).join("");
-for (const id of ["journey","certificates","portfolio"]) {
-  const items = ME[id];
+for (const id of ["education","journey","certificates","portfolio"]) {
+  const items = ME[id] || [];
   if (!items.length) {
     $("#" + id).remove();
     document.querySelector(`[data-for="${id}"]`)?.remove();
     continue;
   }
-  $(`#${id} .grid`).innerHTML = items.map(p => `<article class="card">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : id === "journey" ? "" : `<div class="art" aria-hidden="true">${esc((p.title || "?")[0])}</div>`}<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.tag)}</small>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Open ${esc(p.title)}</a>` : ""}</article>`).join("");
+  $(`#${id} .grid`).innerHTML = items.map(p => `<article class="card">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : id === "journey" || id === "education" ? "" : `<div class="art" aria-hidden="true">${esc((p.title || "?")[0])}</div>`}<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><small>${esc(p.tag)}</small>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Open ${esc(p.title)}</a>` : ""}${p.apk ? `<a class="btn" href="${esc(p.apk)}" download>Download APK</a>` : ""}</article>`).join("");
 }
 $("#links").innerHTML = Object.entries(ME.links).filter(([,u]) => u)
-  .map(([n,u]) => `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("");
+  .map(([n,u]) => `<a class="btn ghost" href="${esc(full(n, u))}" target="_blank" rel="noopener">${n}</a>`).join("");
 
 }).catch(() => $("#title").textContent = "This page could not load. Please refresh.");
 $("#form").onsubmit = e => {

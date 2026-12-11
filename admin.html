@@ -171,6 +171,7 @@ function section(title, ...nodes) {
   return s;
 }
 function draw() {
+  data.education ||= [];
   const hero = el("section");
   hero.append(edit("p", data, "name", "Your name or brand", "logo"), edit("h1", data, "title", "Headline"), edit("p", data, "intro", "Introduction", "lead"));
   const chips = el("ul", "", "chips");
@@ -180,12 +181,13 @@ function draw() {
     chips.append(li);
   });
   const parts = [hero, section("Tools I work with", chips, button("+ Add skill", () => { data.skills.push(""); draw(); }, "btn ghost"))];
-  for (const [key, title] of [["journey","Experience and education"],["certificates","Certificates"],["portfolio","Recent work"]]) {
+  for (const [key, title] of [["education","Academic performance"],["journey","Experience and education"],["certificates","Certificates"],["portfolio","Recent work"]]) {
     const grid = el("div", "", "grid");
     data[key].forEach((item, n) => {
       const card = el("article", "", "card");
-      if (key !== "journey") card.append(picture(item));
-      card.append(edit("h3", item, "title", "Title"), edit("p", item, "text", "Description"), edit("small", item, "tag", "Label (dates, tools)"));
+      if (key !== "journey" && key !== "education") card.append(picture(item));
+      const h = key === "education" ? ["Degree or programme","School, GPA or grade, achievements","Years"] : ["Title","Description","Label (dates, tools)"];
+      card.append(edit("h3", item, "title", h[0]), edit("p", item, "text", h[1]), edit("small", item, "tag", h[2]));
       const url = el("input");
       url.value = item.url || "";
       url.placeholder = "Link (optional)";
@@ -204,9 +206,16 @@ function draw() {
     i.value = obj[key] || "";
     i.oninput = () => obj[key] = i.value.trim();
     l.append(i);
+    if (obj === data.links) l.append(button("Remove", () => { delete data.links[key]; draw(); }, "btn ghost"));
     fields.append(l);
   }
-  parts.push(section("Let’s connect", edit("p", data, "contact", "Contact message", "lead"), fields));
+  const pick = el("select");
+  pick.setAttribute("aria-label", "Social media");
+  for (const n of ["GitHub","Telegram","LinkedIn","Facebook","Instagram","TikTok","YouTube","X","WhatsApp"])
+    if (!(n in data.links)) pick.add(new Option(n));
+  const social = el("p", "Type a username or a full link. For WhatsApp, use the number with country code (251…). ");
+  if (pick.length) social.append(pick, button("+ Add social media", () => { data.links[pick.value] = ""; draw(); }));
+  parts.push(section("Let’s connect", edit("p", data, "contact", "Contact message", "lead"), fields, social));
   $("#editor").replaceChildren(...parts);
 }
 $("#login").onsubmit = async e => {
