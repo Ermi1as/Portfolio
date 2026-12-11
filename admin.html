@@ -56,6 +56,8 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--dim);text-ali
 .chips li{display:flex;gap:.5rem}
 .x{background:none;border:0;color:inherit;cursor:pointer;font-size:1rem}
 .me .pic{width:10rem;aspect-ratio:1;border-radius:50%;border:4px solid var(--gold)}
+.frame{width:10rem;height:10rem;border-radius:50%;overflow:hidden;border:4px solid var(--gold);margin-bottom:1.25rem}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -171,6 +173,38 @@ function section(title, ...nodes) {
   s.append(el("h2", title), ...nodes);
   return s;
 }
+function framePhoto(frame, img, d) {
+  const pos = `${d.photoX ?? 50}% ${d.photoY ?? 50}%`;
+  img.style.objectPosition = pos;
+  img.style.transformOrigin = pos;
+  img.style.transform = `scale(${Number(d.photoZoom) || 1})`;
+  frame.style.marginLeft = d.photoAlign === "center" || d.photoAlign === "right" ? "auto" : "0";
+  frame.style.marginRight = d.photoAlign === "center" ? "auto" : "0";
+}
+function adjust(photo) {
+  const img = photo.querySelector("img.pic");
+  if (!img) return;
+  const frame = el("div", "", "frame");
+  img.replaceWith(frame);
+  frame.append(img);
+  img.className = "";
+  framePhoto(frame, img, data);
+  for (const [key, text, min, max, step, start] of [["photoX","Move left or right",0,100,1,50],["photoY","Move up or down",0,100,1,50],["photoZoom","Zoom",1,2.5,.05,1]]) {
+    const l = el("label", text), i = el("input");
+    Object.assign(i, {type: "range", min, max, step});
+    i.value = data[key] ?? start;
+    i.oninput = () => { data[key] = Number(i.value); framePhoto(frame, img, data); };
+    l.append(i);
+    photo.append(l);
+  }
+  const l = el("label", "Photo position on the page "), s = el("select");
+  for (const v of ["left","center","right"]) s.add(new Option(v, v));
+  s.value = data.photoAlign || "left";
+  s.onchange = () => { data.photoAlign = s.value; framePhoto(frame, img, data); };
+  l.append(s);
+  photo.append(l);
+}
+
 function draw() {
   data.education ||= [];
   const hero = el("section");
@@ -178,6 +212,7 @@ function draw() {
   const photo = picture(data);
   photo.className = "me";
   hero.prepend(photo);
+  adjust(photo);
   const chips = el("ul", "", "chips");
   data.skills.forEach((_, i) => {
     const li = el("li");

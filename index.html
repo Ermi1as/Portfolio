@@ -47,6 +47,8 @@ footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--dim);text-ali
 .art{display:grid;place-items:center;font-size:3.5rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#c8921a,#1f6b59 70%)}
 .card:nth-child(even) .art{background:linear-gradient(225deg,#c0503a,#24506e 70%)}
 .me{width:10rem;height:10rem;border-radius:50%;object-fit:cover;border:4px solid var(--gold);display:block;margin-bottom:1.25rem}
+.frame{width:10rem;height:10rem;border-radius:50%;overflow:hidden;border:4px solid var(--gold);margin-bottom:1.25rem}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -101,13 +103,25 @@ const full = (name, v) => {
   if (/^(www\.)?[\w-]+(\.[\w-]+)*\.(com|me|org|net|et)(\/|$)/i.test(v)) return "https://" + v;
   return (BASE[name] || "https://") + (name === "WhatsApp" ? v.replace(/\D/g, "") : v.replace(/^@/, ""));
 };
+function framePhoto(frame, img, d) {
+  const pos = `${d.photoX ?? 50}% ${d.photoY ?? 50}%`;
+  img.style.objectPosition = pos;
+  img.style.transformOrigin = pos;
+  img.style.transform = `scale(${Number(d.photoZoom) || 1})`;
+  frame.style.marginLeft = d.photoAlign === "center" || d.photoAlign === "right" ? "auto" : "0";
+  frame.style.marginRight = d.photoAlign === "center" ? "auto" : "0";
+}
 const esc = v => String(v ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 fetch("data.json", {cache:"no-store"}).then(r => r.json()).then(d => {
 ME = d;
 $("#title").textContent = d.title;
 if (d.image) {
-  const me = Object.assign(new Image(), {src: d.image, alt: d.name, className: "me"});
-  $("#about > div").prepend(me);
+  const me = Object.assign(new Image(), {src: d.image, alt: d.name});
+  const frame = document.createElement("div");
+  frame.className = "frame";
+  frame.append(me);
+  framePhoto(frame, me, d);
+  $("#about > div").prepend(frame);
 }
 $("#intro").textContent = d.intro;
 $("#contactText").textContent = d.contact;
