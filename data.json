@@ -1,13 +1,14 @@
 {
   "name": "Ermias",
   "title": "I build apps that fit how Ethiopia works.",
-  "intro": "I’m Ermias, an independent developer. My work covers Amharic text, the Ethiopian calendar, birr and TeleBirr.",
+  "intro": "I’m Ermias Firew, an independent developer. My work covers Amharic text, the Ethiopian calendar, Cloud storage and Scan.",
   "contact": "Tell me what you want built.",
   "email": "ermiasfirew1@gmail.com",
   "links": {
     "GitHub": "https://github.com/ermi1as",
     "Telegram": "https://t.me/Ermiasfm",
-    "LinkedIn": "https://www.linkedin.com/in/ermias-firew-476928275"
+    "LinkedIn": "https://www.linkedin.com/in/ermias-firew-476928275",
+    "WhatsApp": "+251902681361"
   },
   "skills": [
     "JavaScript",
@@ -20,7 +21,14 @@
     "EmailJS",
     "TeleBirr payment flow"
   ],
-  "journey": [],
+  "journey": [
+    {
+      "title": "Internship",
+      "text": "Internship program at Ethiotelecom",
+      "tag": "",
+      "url": ""
+    }
+  ],
   "certificates": [],
   "portfolio": [
     {
@@ -53,6 +61,20 @@
       "title": "Phone Repair Tracker",
       "text": "Tracks screen replacements, suppliers and profit for repair work.",
       "tag": "PWA, Supabase"
+    }
+  ],
+  "education": [
+    {
+      "title": "Entrance",
+      "text": "475",
+      "tag": "2019",
+      "url": "https://drive.google.com/file/d/1XvNxkXhdT5AdcnboGcw78HNwhRpAKKza/view?usp=drivesdk"
+    },
+    {
+      "title": "Matric",
+      "text": "3.7/4",
+      "tag": "2017",
+      "url": "https://drive.google.com/file/d/1rrwbOjAQghzfJpoYPCveldEK4R_fIXKd/view?usp=drivesdk"
     }
   ]
 }
